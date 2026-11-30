@@ -166,6 +166,18 @@
     .b-amber{color:#f2bb6a}.b-blue{color:#9dbcff}.b-red{color:#ff9b9b}
   }
 
+  /* ---------- blog status table ---------- */
+  .btable{margin-top:6px;border-top:1px solid var(--line)}
+  .brow{display:grid;grid-template-columns:46px 1fr auto;gap:1px 9px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:start}
+  .brow:last-child{border-bottom:0;padding-bottom:0}
+  .brow.plan{opacity:.72}
+  .brow .bd{font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+  .brow .bt{font-size:12.8px;font-weight:700;letter-spacing:-.2px;line-height:1.45}
+  .brow .bk{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+  .brow .bs{padding-top:1px}
+  .brow.todayrow{background:var(--soft-brand);border-radius:10px;padding:9px 8px;margin:2px -8px;border-bottom:0}
+  @media (max-width:360px){.brow{grid-template-columns:42px 1fr}.brow .bs{grid-column:2;padding-top:4px}}
+
   /* ---------- today list ---------- */
   .tlist{display:grid;gap:9px}
   .item{
@@ -264,11 +276,12 @@
       <div class="mark" aria-hidden="true">🐾</div>
       <div>
         <h1>생활 현황판</h1>
-        <p class="sub">2026-11-30 (월) 14:23 기준 · 진행 중인 일과 루틴</p>
+        <p class="sub">2026-11-30 (월) 14:52 기준 · 진행 중인 일과 루틴</p>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="현황 필터">
       <button class="tab" role="tab" id="tab-all" aria-selected="true" data-filter="all">전체</button>
+      <button class="tab" role="tab" id="tab-blog" aria-selected="false" data-filter="blog">✍️ 블로그</button>
       <button class="tab" role="tab" id="tab-today" aria-selected="false" data-filter="today">오늘 할 일·대기</button>
       <button class="tab" role="tab" id="tab-routine" aria-selected="false" data-filter="routine">루틴별 현황</button>
       <button class="tab" role="tab" id="tab-life" aria-selected="false" data-filter="life">출산·산책</button>
@@ -354,7 +367,7 @@
   </section>
 
   <!-- ============ ① 블로그 ============ -->
-  <section data-cat="routine" id="blog">
+  <section data-cat="blog routine" id="blog">
     <div class="shead">
       <div class="ico" aria-hidden="true">✍️</div>
       <h2>네이버 블로그 매일 포스팅</h2>
@@ -396,6 +409,74 @@
         <b>다음 단계</b> 승인만 하면 바로 공개 발행하고 글 주소를 알려드려요. 내일부터는 09:30에 초안을 만들어 10시 전에 보여드립니다.
       </div>
     </div>
+    <div class="card">
+      <h3>일별 글 발행 현황 <span class="badge b-mint">최근 14일 18편</span></h3>
+      <p class="small">네이버 블로그 RSS의 실제 발행 기록 + 오늘 초안·내일 예정입니다. 과거 글의 ‘메인 키워드’는 제목에서 확인되는 범위만 적었고(태그는 미확인), 오늘 초안만 기록에 남은 선정 키워드예요.</p>
+      <div class="btable">
+        <div class="brow today">
+          <div class="bd">11-30</div>
+          <div><div class="bt">대전 강아지 산책 코스 5곳 | 평지·주차·화장실까지</div><div class="bk">키워드 대전 강아지 산책 코스 · 네발 털친구들 같이 갈래?</div></div>
+          <div class="bs"><span class="badge b-amber">임시저장</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-29</div>
+          <div><div class="bt">성심당 우동야 DCC점 | 주차, 주문 방법, 메뉴, 웨이팅</div><div class="bk">키워드 성심당 우동야 DCC점 · 좋아하는게 많아요</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-29</div>
+          <div><div class="bt">2026.11.28 토요일 | 늦은 주말 일기 쓰기</div><div class="bk">키워드 일기 · 훔쳐보는 일기장</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-27</div>
+          <div><div class="bt">[운동] 평생 유지어터였던 내가 재밌게 한 운동</div><div class="bk">키워드 운동 · 좋아하는게 많아요</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-26</div>
+          <div><div class="bt">26.11.25 ✸ 일상은 아무리 하찮더라도 잊기 전에 빨리 빨리 올려야 해</div><div class="bk">키워드 일기 · 훔쳐보는 일기장</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-25</div>
+          <div><div class="bt">[물욕] 다이슨 에어랩 co-anda 2x</div><div class="bk">키워드 다이슨 에어랩 · 좋아하는게 많아요</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-25</div>
+          <div><div class="bt">[서울] 반려견동반 | 애견동반 공간 정리 (vol.2)</div><div class="bk">키워드 애견동반 · 네발 털친구들 같이 갈래?</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-24</div>
+          <div><div class="bt">[대전 전민동] 조은동물병원 | 강아지 피부염 | 강아지 피부병 | 대전 진료 잘 하는 동물병원</div><div class="bk">키워드 강아지 피부염 · 네발 털친구들 같이 갈래?</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-24</div>
+          <div><div class="bt">2026 대전 펫페어 | 참가업체 / 이벤트 등 미리 준비하기</div><div class="bk">키워드 대전 펫페어 · 털털 정보통</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-24</div>
+          <div><div class="bt">2026.11.22-23 | 31주차 임산부의 일요일~월요일 일상</div><div class="bk">키워드 임산부 일상(일기) · 훔쳐보는 일기장</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow">
+          <div class="bd">11-22</div>
+          <div><div class="bt">2026.11.21-22 주말 일상</div><div class="bk">키워드 일기 · 훔쳐보는 일기장</div></div>
+          <div class="bs"><span class="badge b-mint">발행</span></div>
+        </div>
+        <div class="brow plan">
+          <div class="bd">12-01</div>
+          <div><div class="bt">(예정) 내일 09:30 초안 → 10시 발행 목표</div><div class="bk">키워드·카테고리는 초안 단계에서 결정 · 네발 털친구들 / 일기장 번갈아</div></div>
+          <div class="bs"><span class="badge b-grey">예정</span></div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px">최근 14일(11/17~11/30) <strong>18편</strong> 발행 · 하루 평균 1.3편 · 최근 7일(11/24~11/29) 9편 · 11/23·11/28은 발행 없음. 오늘부터는 09:30 초안 → 10:00 발행으로 하루 1편을 꾸준히 채우는 게 목표예요.</p>
+    </div>
+
   </section>
 
   <!-- ============ ② 공공기관 설문 ============ -->
@@ -774,7 +855,7 @@
   </section>
 
   <footer>
-    <div class="pill">기준 2026-11-30 (월) 14:23 · 자동 정리</div><br>
+    <div class="pill">기준 2026-11-30 (월) 14:52 · 자동 정리</div><br>
     이 페이지는 매일의 일정·루틴 기록(블로그 포스팅 기록, 설문 응모 기록, 카드 이벤트 기록, 체험단 발표 일정, 임신·출산·소복이 노트)을
     그대로 옮겨 만든 현황판이에요.<br>
     개인정보 보호를 위해 주소는 <strong>대전 전민동</strong> 수준까지만 적었고, 연락처·생년월일·계정 정보는 넣지 않았습니다.
