@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="매일의 일과 루틴 진행 상황을 한눈에 보는 현황판">
+<title>생활 현황판 · 2026-11-30</title>
+<style>
+  :root{
+    --bg:#f3f5fb;
+    --bg2:#eef1f9;
+    --card:#ffffff;
+    --ink:#1b2233;
+    --ink-soft:#3d4761;
+    --muted:#6b7590;
+    --line:#e5e9f4;
+    --brand:#6c5ce7;
+    --brand2:#8f7bff;
+    --pink:#ff7ab6;
+    --mint:#12b8a0;
+    --amber:#e69227;
+    --blue:#3b7ff2;
+    --red:#e25555;
+    --soft-brand:#efecff;
+    --soft-pink:#ffeef6;
+    --soft-mint:#e6faf5;
+    --soft-amber:#fdf2e2;
+    --soft-blue:#eaf1ff;
+    --soft-red:#fdecec;
+    --shadow:0 1px 2px rgba(24,32,56,.04), 0 8px 24px rgba(24,32,56,.06);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151d;
+      --bg2:#161a24;
+      --card:#1b202b;
+      --ink:#eef1f8;
+      --ink-soft:#cdd4e4;
+      --muted:#98a2b8;
+      --line:#2a3140;
+      --soft-brand:#251f4a;
+      --soft-pink:#3a2030;
+      --soft-mint:#12332e;
+      --soft-amber:#35291a;
+      --soft-blue:#1a2740;
+      --soft-red:#3a2225;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+
+  /* ---------- header ---------- */
+  header.top{
+    position:sticky;top:0;z-index:20;
+    margin:0 -14px 14px;
+    padding:calc(14px + env(safe-area-inset-top)) 14px 0;
+    background:linear-gradient(160deg,#6c5ce7 0%,#8a76ff 48%,#ff8fc0 130%);
+    border-radius:0 0 22px 22px;
+    box-shadow:0 10px 26px rgba(108,92,231,.24);
+    color:#fff;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{
+    width:34px;height:34px;flex:0 0 34px;border-radius:12px;
+    background:rgba(255,255,255,.22);
+    border:1px solid rgba(255,255,255,.35);
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+  }
+  .brand h1{margin:0;font-size:18px;font-weight:750;letter-spacing:-.3px}
+  .brand .sub{margin:1px 0 0;font-size:11.5px;color:rgba(255,255,255,.86);font-weight:500}
+
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+    padding:12px 0 12px;margin:0 -2px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;appearance:none;border:1px solid rgba(255,255,255,.34);
+    background:rgba(255,255,255,.14);color:#fff;
+    font:inherit;font-size:13px;font-weight:650;
+    padding:7px 14px;border-radius:999px;cursor:pointer;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+    white-space:nowrap;
+  }
+  .tab:hover{background:rgba(255,255,255,.24)}
+  .tab[aria-selected="true"]{background:#fff;color:#5b4bd6;border-color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 14px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .stat::after{
+    content:"";position:absolute;right:-26px;top:-26px;width:74px;height:74px;border-radius:50%;
+    background:var(--soft-brand);opacity:.75;
+  }
+  .stat .k{position:relative;font-size:11.5px;font-weight:700;letter-spacing:.2px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .stat .v{position:relative;font-size:29px;font-weight:800;letter-spacing:-1px;line-height:1.15;margin-top:4px;color:var(--ink)}
+  .stat .v small{font-size:14px;font-weight:700;letter-spacing:0;margin-left:2px;color:var(--muted)}
+  .stat .n{position:relative;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .stat.pink::after{background:var(--soft-pink)}
+  .stat.mint::after{background:var(--soft-mint)}
+  .stat.amber::after{background:var(--soft-amber)}
+  .stat .v.dday{background:linear-gradient(120deg,#6c5ce7,#ff6fae);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- sections ---------- */
+  section[data-cat]{margin-top:22px;scroll-margin-top:104px;animation:rise .28s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){section[data-cat]{animation:none}}
+  section[hidden]{display:none!important}
+
+  .shead{display:flex;align-items:center;gap:9px;margin:0 2px 10px}
+  .shead .ico{
+    width:28px;height:28px;flex:0 0 28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-size:15px;background:var(--soft-brand);
+  }
+  .shead h2{margin:0;font-size:15.5px;font-weight:780;letter-spacing:-.3px}
+  .shead .meta{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);margin-bottom:10px;
+  }
+  .card h3{margin:0 0 8px;font-size:14px;font-weight:750;letter-spacing:-.2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin-bottom:0}
+  .small{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .muted{color:var(--muted)}
+  .tiny{font-size:11.5px;color:var(--muted)}
+  strong{font-weight:750}
+  .num{font-variant-numeric:tabular-nums}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:750;line-height:1;letter-spacing:.1px;
+    padding:5px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .b-brand{background:var(--soft-brand);color:#5b4bd6}
+  .b-pink{background:var(--soft-pink);color:#c9357c}
+  .b-mint{background:var(--soft-mint);color:#08836f}
+  .b-amber{background:var(--soft-amber);color:#a4650d}
+  .b-blue{background:var(--soft-blue);color:#2c62c9}
+  .b-red{background:var(--soft-red);color:#c23b3b}
+  .b-grey{background:var(--bg2);color:var(--muted)}
+  @media (prefers-color-scheme: dark){
+    .b-brand{color:#b7a9ff}.b-pink{color:#ff9ec9}.b-mint{color:#5be3cb}
+    .b-amber{color:#f2bb6a}.b-blue{color:#9dbcff}.b-red{color:#ff9b9b}
+  }
+
+  /* ---------- today list ---------- */
+  .tlist{display:grid;gap:9px}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:14px;padding:12px 13px;box-shadow:var(--shadow);
+  }
+  .item.hot{border-left-color:var(--red)}
+  .item.wait{border-left-color:var(--amber)}
+  .item .t{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:750;letter-spacing:-.2px}
+  .item .d{margin-top:5px;font-size:12.5px;color:var(--ink-soft);line-height:1.62}
+  .item .d .m{color:var(--muted)}
+
+  /* ---------- rows / lists ---------- */
+  .rows{display:grid;gap:0}
+  .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:center}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row:first-child{padding-top:0}
+  .row .rl{font-size:13px;font-weight:650;letter-spacing:-.15px}
+  .row .rs{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .row .rr{text-align:right;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+  ul.plain{margin:0;padding:0;list-style:none}
+  ul.plain>li{position:relative;padding-left:14px;margin:0 0 6px;font-size:13px;line-height:1.62;color:var(--ink-soft)}
+  ul.plain>li:last-child{margin-bottom:0}
+  ul.plain>li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--brand2);opacity:.6}
+  ul.plain>li.mute{color:var(--muted)}
+  ul.plain>li.mute::before{background:var(--muted)}
+
+  /* ---------- meters ---------- */
+  .meter{margin:10px 0 2px}
+  .meter .lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .bar{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6c5ce7,#ff7ab6)}
+  .bar.mint>i{background:linear-gradient(90deg,#12b8a0,#57d6c3)}
+  .bar.amber>i{background:linear-gradient(90deg,#e69227,#f7c06b)}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{
+    font-size:11.5px;font-weight:650;padding:5px 9px;border-radius:9px;
+    background:var(--bg2);color:var(--ink-soft);border:1px solid var(--line);
+  }
+  .chip b{color:var(--brand);font-weight:800}
+  .chip.zero{color:var(--muted)}
+  .chip.today{background:var(--soft-brand);border-color:transparent;color:#5b4bd6}
+  @media (prefers-color-scheme: dark){.chip.today{color:#b7a9ff}}
+
+  /* ---------- details ---------- */
+  details{border:1px solid var(--line);border-radius:13px;background:var(--bg2);padding:0;margin-top:10px;overflow:hidden}
+  details>summary{
+    cursor:pointer;list-style:none;padding:10px 13px;font-size:12.5px;font-weight:700;color:var(--ink-soft);
+    display:flex;align-items:center;gap:6px;
+  }
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸";font-size:10px;color:var(--muted);transition:transform .15s ease}
+  details[open]>summary::before{transform:rotate(90deg)}
+  details .body{padding:0 13px 12px;background:var(--card)}
+
+  /* ---------- walk grid ---------- */
+  .walks{display:grid;gap:8px}
+  .walk{
+    border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:var(--card);
+  }
+  .walk .wn{font-size:13px;font-weight:750;letter-spacing:-.2px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .walk .wn span{font-size:11px;font-weight:650;color:var(--muted)}
+  .walk .wm{margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .walk .wt{margin-top:5px;font-size:11.5px;color:var(--ink-soft);line-height:1.55}
+
+  .hr{height:1px;background:var(--line);margin:12px 0;border:0}
+  .callout{
+    border-radius:13px;padding:11px 13px;font-size:12.5px;line-height:1.62;
+    background:var(--soft-blue);color:var(--ink-soft);border:1px solid transparent;
+  }
+  .callout.warn{background:var(--soft-amber)}
+  .callout.ok{background:var(--soft-mint)}
+  .callout b{color:var(--ink)}
+
+  footer{margin:26px 4px 0;text-align:center;font-size:11px;color:var(--muted);line-height:1.7}
+  footer .pill{display:inline-block;margin-bottom:6px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-weight:650}
+
+  @media (max-width:360px){
+    body{font-size:14.5px}
+    .stat .v{font-size:25px}
+  }
+  @media (min-width:640px){
+    .hero{grid-template-columns:repeat(4,1fr)}
+    .stat .v{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">🐾</div>
+      <div>
+        <h1>생활 현황판</h1>
+        <p class="sub">2026-11-30 (월) 14:23 기준 · 진행 중인 일과 루틴</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="현황 필터">
+      <button class="tab" role="tab" id="tab-all" aria-selected="true" data-filter="all">전체</button>
+      <button class="tab" role="tab" id="tab-today" aria-selected="false" data-filter="today">오늘 할 일·대기</button>
+      <button class="tab" role="tab" id="tab-routine" aria-selected="false" data-filter="routine">루틴별 현황</button>
+      <button class="tab" role="tab" id="tab-life" aria-selected="false" data-filter="life">출산·산책</button>
+    </nav>
+  </header>
+
+  <!-- ============ 요약 ============ -->
+  <div class="hero" aria-label="요약">
+    <div class="stat">
+      <div class="k">🍼 출산예정일까지</div>
+      <div class="v dday" id="dday">D-55</div>
+      <div class="n" id="ddayNote">2027-01-24 · 임신 약 32주</div>
+    </div>
+    <div class="stat pink">
+      <div class="k">☕ 오늘 응모</div>
+      <div class="v">4<small>건</small></div>
+      <div class="n">공공기관 설문 4 · 카드 0</div>
+    </div>
+    <div class="stat amber">
+      <div class="k">🙋 확인이 필요한 일</div>
+      <div class="v">7<small>건</small></div>
+      <div class="n">그중 <strong>오늘 마감 2건</strong></div>
+    </div>
+    <div class="stat mint">
+      <div class="k">🔁 돌아가는 루틴</div>
+      <div class="v">4<small>개</small></div>
+      <div class="n">+ 예약 알림 1 (12/15)</div>
+    </div>
+  </div>
+
+  <!-- ============ 오늘 할 일·대기 ============ -->
+  <section data-cat="today" id="today">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">🙋</div>
+      <h2>오늘 할 일 · 답을 기다리는 일</h2>
+      <div class="meta">7건</div>
+    </div>
+
+    <div class="tlist">
+      <div class="item hot">
+        <div class="t">닥터시드 스크럽 샴푸 체험단 <span class="badge b-red">오늘 23:59 마감</span></div>
+        <div class="d">네이버 무료체험단 새 라운드(100명 모집, 발표 12/03 18:00, 무료배송). 응모해 둘지만 정하면 돼요.
+          <span class="m">네이버 로그인만 필요 · 신규가입 없음 · 레티놀 없음</span></div>
+      </div>
+
+      <div class="item hot">
+        <div class="t">신한카드 The Moment 초대권 추첨 <span class="badge b-red">오늘 마감</span></div>
+        <div class="d">공연·전시 초대권 1인 2매, <strong>택 1</strong> 응모. 로그인(신한 SOL페이 PC 인증 또는 아이디)이 필요하고,
+          공연/전시 선택도 직접 정해야 해서 멈춰 있는 상태예요.
+          <span class="m">뮤지컬·연극·전시 4개 중 1개 · 발표 12/07경</span></div>
+      </div>
+
+      <div class="item wait">
+        <div class="t">오늘자 블로그 초안 발행 승인 <span class="badge b-amber">승인 대기</span></div>
+        <div class="d">임시저장까지 끝났고 <strong>발행만 남았어요</strong>(13:43 2차 수정본). 수정할 부분이 없으면 "발행해줘" 한마디면 됩니다.
+          <span class="m">사진을 실제 소복이 사진으로 바꿀지도 함께 정하면 좋아요</span></div>
+      </div>
+
+      <div class="item wait">
+        <div class="t">네이버 기본 배송지 변경 <span class="badge b-amber">11/21부터 대기</span></div>
+        <div class="d">기본 배송지가 아직 <strong>서울 주소</strong>로 되어 있어요. 체험단에 당첨되면 무료 주문이 서울로 갈 수 있으니
+          대전 주소로 바꿔 두는 게 안전합니다. <span class="m">12/02·12/03 발표 전에 정리하면 좋아요</span></div>
+      </div>
+
+      <div class="item wait">
+        <div class="t">백일해(Tdap) 접종 결정 <span class="badge b-amber">시기 지나는 중</span></div>
+        <div class="d">권장 시기(임신 27~36주) 안에 있고, 유성구는 본인·배우자 무료 접종이 없어요. 인근 구 사업(중구 ~12/14, 최대 5만 원)을 쓸지,
+          전민동 근처 병원에서 유료로 맞을지 정하면 예약까지 잡아 둘게요.</div>
+      </div>
+
+      <div class="item">
+        <div class="t">소복이 진료 결과 확인 <span class="badge b-grey">기록 없음</span></div>
+        <div class="d">11/24 몸통·눈밑 뾰루지로 조은동물병원 당일 진료를 잡았는데, 방문 여부와 진료 결과는 아직 못 받았어요.
+          <span class="m">다음 예방접종 때 함께 보는 방법도 있어요</span></div>
+      </div>
+
+      <div class="item">
+        <div class="t">설문 응모 기준 3가지 <span class="badge b-blue">정하면 응모 늘어남</span></div>
+        <div class="d">① 퀴즈형 이벤트 포함 여부 ② SNS 팔로우·댓글·캡처가 조건인 설문 포함 여부 ③ 지역·이용자 한정 설문 응모 여부.
+          <span class="m">지금은 셋 다 빼고 있는데, 허용하면 하루 응모 건수가 크게 늘어요</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ① 블로그 ============ -->
+  <section data-cat="routine" id="blog">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">✍️</div>
+      <h2>네이버 블로그 매일 포스팅</h2>
+      <div class="meta">매일 09:30</div>
+    </div>
+
+    <div class="card">
+      <h3>오늘(11/30) 첫 실행 · 임시저장 완료 <span class="badge b-amber">발행 전</span></h3>
+      <p style="font-size:14.5px;font-weight:750;letter-spacing:-.3px;line-height:1.5">
+        대전 강아지 산책 코스 5곳 | 평지·주차·화장실까지<br>
+        <span class="small" style="font-weight:500">(15.4kg 중형견 + 32주 임산부 기준)</span>
+      </p>
+      <div class="rows" style="margin-top:10px">
+        <div class="row"><div class="rl">상태</div><div class="rr">비공개 초안 · 발행 안 함</div></div>
+        <div class="row"><div class="rl">저장 시각</div><div class="rr">13:17 → 13:43 2차 수정</div></div>
+        <div class="row"><div class="rl">카테고리</div><div class="rr">네발 털친구들 같이 갈래?</div></div>
+        <div class="row"><div class="rl">태그 · 분량</div><div class="rr">16개 · 약 1,100자</div></div>
+        <div class="row"><div class="rl">임시저장 글</div><div class="rr">15개 → 16개</div></div>
+      </div>
+      <hr class="hr">
+      <p class="small"><strong>키워드</strong> 대전 강아지 산책 코스 · 대전 강아지 산책 · 유성구 강아지 산책
+        <span class="muted"> / 서브: 겨울 강아지 산책, 중형견 산책, 임산부 산책, 대전 애견동반</span></p>
+      <p class="small" style="margin-top:6px"><strong>구성</strong> 32주 근황 + 산책지 고르는 기준(평지·차 30분·화장실) →
+        갑천 전민동 좌안 둔치길 · 엑스포근린공원 · 상옥체육공원 · 동화울수변공원 · 유림공원 + 보너스 유성온천문화공원 → 겨울 산책 체크 5개</p>
+
+      <details>
+        <summary>2차 수정에서 바뀐 것 · 남은 확인</summary>
+        <div class="body">
+          <ul class="plain">
+            <li>본문에 있던 집 동 번호를 <strong>‘전민동’ 수준</strong>으로 바꿈(2곳). 이제 동·호수·아파트명 없음.</li>
+            <li>두 번째 사진을 사람 발·다리가 없는 겨울 천변 데크 스냅으로 교체.</li>
+            <li class="mute">사진 2장은 실제 소복이 사진이 아니라 생성 이미지예요. 발행 전 실제 산책 사진으로 바꾸면 블로그 결에 더 맞고,
+              네이버의 AI 활용 콘텐츠 표시 설정도 함께 정하면 됩니다.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="callout" style="margin-top:11px">
+        <b>다음 단계</b> 승인만 하면 바로 공개 발행하고 글 주소를 알려드려요. 내일부터는 09:30에 초안을 만들어 10시 전에 보여드립니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ② 공공기관 설문 ============ -->
+  <section data-cat="routine" id="survey">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">☕</div>
+      <h2>공공기관 기프티콘 설문</h2>
+      <div class="meta">매일 11:30</div>
+    </div>
+
+    <div class="card">
+      <h3>누적 <span class="num">65</span>건 · 12일 연속 <span class="badge b-mint">오늘 4건 완료</span></h3>
+      <p class="small">11/19 첫 실행부터 오늘까지 하루도 빠지지 않고 응모했어요. 로그인·본인인증이 필요한 곳, AI 작성 금지 조건,
+        사실과 다른 답을 써야 하는 설문은 빼고 기록으로 남깁니다.</p>
+      <div class="chips" aria-label="일별 응모 건수">
+        <span class="chip">11/19 <b>3</b></span>
+        <span class="chip">11/20 <b>4</b></span>
+        <span class="chip">11/21 <b>3</b></span>
+        <span class="chip">11/22 <b>6</b></span>
+        <span class="chip">11/23 <b>7</b></span>
+        <span class="chip">11/24 <b>6</b></span>
+        <span class="chip">11/25 <b>9</b></span>
+        <span class="chip">11/26 <b>4</b></span>
+        <span class="chip">11/27 <b>9</b></span>
+        <span class="chip">11/28 <b>7</b></span>
+        <span class="chip">11/29 <b>3</b></span>
+        <span class="chip today">11/30 <b>4</b></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>오늘 응모한 4건</h3>
+      <div class="rows">
+        <div class="row">
+          <div>
+            <div class="rl">건강보험심사평가원 · SNS 채널 만족도</div>
+            <div class="rs">네이버폼 · 네이버페이 5,000원 100명</div>
+          </div>
+          <div class="rr">~12/01</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">서울특별시 · 공식 블로그 만족도</div>
+            <div class="rs">네이버폼 · 메가MGC커피 5,000원권 1,000명</div>
+          </div>
+          <div class="rr">~12/06</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">서울 강서구 · SNS 만족도</div>
+            <div class="rs">네이버폼 · 커피 기프티콘 5,000원 150명</div>
+          </div>
+          <div class="rr">~12/08</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">한국출판문화산업진흥원 독서IN · 이용자 만족도</div>
+            <div class="rs">구글폼 · 메가커피 아메리카노 50명</div>
+          </div>
+          <div class="rr">~12/06</div>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:10px">4건 모두 로그인 없이 제출 확인 화면까지 마쳤고, 마케팅 수신 동의는 하지 않았어요.</p>
+    </div>
+
+    <div class="card">
+      <h3>다음 실행 <span class="badge b-brand">12/01 (화) 11:30</span></h3>
+      <ul class="plain">
+        <li>국민생각함·소통24 게시글 본문에 외부 폼(구글폼·네이버폼·모아폼)이 걸린 건은 비회원으로 응모 가능해서 계속 노려요.</li>
+        <li>집계 사이트 마감일과 실제 폼 기간이 다른 경우가 있어 폼을 열어 기간을 먼저 확인합니다.</li>
+        <li class="mute">미정: 퀴즈형 이벤트 · SNS 팔로우 조건 · 지역 한정 설문 (위 "확인이 필요한 일" 참고)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ③ 무료체험단 ============ -->
+  <section data-cat="routine" id="campaign">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">🎉</div>
+      <h2>네이버 무료체험단 11건</h2>
+      <div class="meta">발표일마다 확인</div>
+    </div>
+
+    <div class="card">
+      <h3>당첨 0건 · 확정 미당첨 8 · 대기 3</h3>
+      <div class="meter">
+        <div class="lab"><span>결과가 나온 8건</span><span>11건 중 8건</span></div>
+        <div class="bar amber"><i style="width:72.7%"></i></div>
+      </div>
+      <p class="small" style="margin-top:10px">처음 응모 대상 12건 중 레티놀 성분 1건은 임신 중이라 빼고 <strong>11건을 응모</strong>했어요. 아직 당첨은 없고, 남은 3건의 발표가 이번 주에 몰려 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>남은 발표 일정</h3>
+      <div class="rows">
+        <div class="row">
+          <div>
+            <div class="rl">닥터펩티 세럼 2건</div>
+            <div class="rs">징크 펩타이드 수딩 배리어 세럼 · 비타 펩타이드 글로우 토닝 세럼</div>
+          </div>
+          <div class="rr"><span class="badge b-brand">12/02 11:00</span></div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">앰플엔 하이퍼샷 시카 PDRN 앰플</div>
+            <div class="rs">판매자 사정으로 11/26 → 12/03으로 연기</div>
+          </div>
+          <div class="rr"><span class="badge b-brand">12/03 18:00</span></div>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:10px">두 날짜 모두 확인 실행이 잡혀 있어서, 발표가 나면 바로 알려드려요. 마지막 발표 뒤에는 브랜드 스토어 알림받기도 정리합니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>이미 끝난 8건 <span class="badge b-grey">모두 미당첨</span></h3>
+      <details>
+        <summary>목록 보기</summary>
+        <div class="body">
+          <ul class="plain">
+            <li class="mute">제이엠솔루션 고순도 앰플 마스크 (11/20)</li>
+            <li class="mute">동아제약 파티온 베스트셀러 연말 리뷰 (11/24 15:00)</li>
+            <li class="mute">뷰티시스 프로틴 콜라겐 글로우 (11/25 10:00)</li>
+            <li class="mute">주심농장 문경부사사과 4.5kg (11/25 14:00)</li>
+            <li class="mute">후르디아 블루베리 립밤 트리오 (11/26 09:00)</li>
+            <li class="mute">센시비오 미셀라 클렌징 오일 (11/26 10:00)</li>
+            <li class="mute">닥터시드 페퍼민트&amp;레몬 스크럽 샴푸 (11/26 18:00)</li>
+            <li class="mute">앰플엔 에어핏 비비크림 (11/27 18:00 · 30명 명단까지 확인)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>새로 열린 후보 3건 <span class="badge b-amber">응모 여부 대기</span></h3>
+      <div class="rows">
+        <div class="row">
+          <div>
+            <div class="rl">닥터시드 페퍼민트&amp;레몬 스크럽 샴푸 250g</div>
+            <div class="rs">100명 · 무료배송 · 발표 12/03 18:00</div>
+          </div>
+          <div class="rr"><span class="badge b-red">오늘 23:59</span></div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">과일나라 때 싹 때필링 500ml</div>
+            <div class="rs">100명 · 발표 12/07 17:00 · 후기 마감 12/15</div>
+          </div>
+          <div class="rr">~12/01 23:59</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">닥터올가 AFA 베리어 플루이드 150ml</div>
+            <div class="rs">10명 · 발표 12/02 10:00</div>
+          </div>
+          <div class="rr">~12/01 23:59</div>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:10px">세 건 모두 네이버 로그인만 하면 되고, 신규가입·레티놀 없음 조건을 통과해요.</p>
+    </div>
+
+    <div class="card">
+      <h3>당첨되면 필요한 것 <span class="badge b-blue">미리 알아두기</span></h3>
+      <ul class="plain">
+        <li>무료 주문 쿠폰은 <strong>발표일부터 7일</strong> 안에 써야 하고, 지나면 당첨이 취소돼요.</li>
+        <li>리뷰는 제품 수령 후 <strong>10일 이내</strong> — 텍스트 100자 이상, 사진 3장 이상(얼굴 사용 컷 포함), 개인 SNS 후기까지.</li>
+        <li>미작성 시 제품값이 청구될 수 있어요.</li>
+        <li class="mute">주문 전에 기본 배송지를 대전으로 바꾸는 것도 잊지 않기 (위 "확인 필요한 일" 참고)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ⑥ 카드사 ============ -->
+  <section data-cat="routine" id="card">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">🎁</div>
+      <h2>카드사·은행 무TM 이벤트</h2>
+      <div class="meta">매일 14:00</div>
+    </div>
+
+    <div class="card">
+      <h3>12회차 연속 응모 0건 <span class="badge b-grey">11/19 ~ 11/30</span></h3>
+      <div class="meter">
+        <div class="lab"><span>기준을 통과한 웹 응모 이벤트</span><span>0건 · 12회차 확인</span></div>
+        <div class="bar"><i style="width:1.5%"></i></div>
+      </div>
+      <p class="small" style="margin-top:10px">우리카드·현대카드·신한카드·신한은행·우리은행·토스뱅크를 매일 훑었지만,
+        순수 추첨·경품은 대부분 <strong>앱(쏠페이·슈퍼SOL·토스) 안</strong>에 있고 웹에 남은 이벤트는 카드 발급·실적·자동납부·마케팅 동의가 붙어 있어요.
+        보험·TM·앱테크는 기준상 빼고 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>지금 걸려 있는 1건 — 신한카드 The Moment <span class="badge b-red">오늘 마감</span></h3>
+      <div class="rows">
+        <div class="row"><div class="rl">경품</div><div class="rr">공연·전시 초대권 1인 2매</div></div>
+        <div class="row"><div class="rl">선택</div><div class="rr">뮤지컬 · 연극 · 전시 중 택 1</div></div>
+        <div class="row"><div class="rl">조건</div><div class="rr">실적·TM 동의 없음</div></div>
+        <div class="row"><div class="rl">막힌 곳</div><div class="rr">신한카드 로그인</div></div>
+      </div>
+      <p class="small" style="margin-top:10px">응모 화면까지는 확인했고, 로그인만 되면 바로 넣을 수 있어요. 로그인은 <strong>신한 SOL페이 PC 결제·인증</strong>이나
+        아이디·비밀번호로 가능합니다. 공연은 서울이고 뮤지컬이 1/7~1/8이라 출산 2주 전 일정이라, 고르실 때 참고하세요.</p>
+    </div>
+
+    <div class="card">
+      <h3>다음 실행 <span class="badge b-brand">12/01 (화) 14:00</span></h3>
+      <ul class="plain">
+        <li>12월 1일부터 카드사 목록이 새 달 상품으로 갈아끼워져요. 우리카드 ‘응모형’ 필터를 새로 읽어 12월 신규 응모형이 있는지 먼저 봅니다.</li>
+        <li>현대카드는 이미 12/1 시작분 3건이 올라와 있지만 전부 카드 발급·보험 제휴형이라 대상이 아니에요.</li>
+        <li class="mute">신한카드 로그인을 한 번 저장해 두면, 이후 응모형 추첨은 개입 없이 처리할 수 있어요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ④ 임신·출산 ============ -->
+  <section data-cat="life" id="birth">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">👶</div>
+      <h2>임신 · 출산 준비</h2>
+      <div class="meta">D-55</div>
+    </div>
+
+    <div class="card">
+      <h3>출산예정일 2027-01-24 <span class="badge b-pink">임신 약 32주</span></h3>
+      <div class="meter">
+        <div class="lab"><span>임신 기간</span><span>32주 / 40주</span></div>
+        <div class="bar mint"><i style="width:80%"></i></div>
+      </div>
+      <p class="small" style="margin-top:10px">남편은 낮에 출근이라 평일 낮에는 혼자 있는 시간이 많아요. 무거운 일·먼 이동은 피하고, 산책도 평지 위주로 잡고 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>산후도우미 <span class="badge b-mint">접수 완료</span></h3>
+      <div class="rows">
+        <div class="row"><div class="rl">업체</div><div class="rr">위드맘케어 대전지사</div></div>
+        <div class="row"><div class="rl">접수</div><div class="rr">11/10 온라인 접수 완료</div></div>
+        <div class="row"><div class="rl">희망 기간</div><div class="rr">정부지원 연장 3주(15일)</div></div>
+        <div class="row"><div class="rl">조리원</div><div class="rr">14일</div></div>
+        <div class="row"><div class="rl">예상 본인부담</div><div class="rr">약 89만 ~ 116만 원</div></div>
+      </div>
+      <p class="small" style="margin-top:10px">신청서에 <strong>유선 통화 대신 문자·카톡 상담</strong>, 소복이를 부담 없이 봐 줄 관리사 희망, 홈캠 가동 사실을 적어 뒀어요.
+        지사에서 사전 상담 연락이 오면 같이 확인할게요.</p>
+      <div class="callout warn" style="margin-top:11px">
+        <b>12/15 (화) 09:30</b> — 정부지원 바우처(산모·신생아 건강관리) 신청 첫날 알림이 잡혀 있어요.
+        복지로 PC 웹에서 신청하고, 가족관계증명서·임신확인서(산모수첩)를 준비하면 됩니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>백일해(Tdap) 접종 <span class="badge b-amber">결정 필요</span></h3>
+      <ul class="plain">
+        <li><strong>유성구</strong>: 임산부 본인·배우자 모두 무료 접종 없음. 보건소에서 성인 백일해 접종 자체를 하지 않아요.</li>
+        <li><strong>대전 다른 구</strong>: 중구(~12/14, 최대 5만 원) · 서구(배우자까지 확대) · 동구(예산 소진 마감).</li>
+        <li>임신 중 접종 권장 시기가 27~36주라 지금 결정하면 여유가 있어요. 원하시면 전민동 근처 병원 2인 가격을 비교해 예약까지 잡아 둘게요.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>관리사 매칭 기준 <span class="badge b-grey">참고</span></h3>
+      <details>
+        <summary>신청 때 적어 둔 기준 보기</summary>
+        <div class="body">
+          <ul class="plain">
+            <li>신생아 케어 경험 · 수유 도움 · 아기 수면 패턴 케어</li>
+            <li>위생·청결, 시간 약속, 휴대폰 사용 적음</li>
+            <li>홈캠 동의, 육아방식 강요 없음, 아기 케어 우선</li>
+            <li>반려동물 거부감 없음, 산모 식사 준비</li>
+            <li class="mute">업체 규정 조사 메모: 반려견 추가금 1일 5천~1만 원(15일 약 7.5만~15만 원), 홈캠 설치 가능, 관리사 교체 2~3회,
+              출산예정일 15일 전까지 취소 시 예약금 전액 환불 — 실제 계약 전에 업체에 재확인 필요</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ ⑤ 소복이 & 산책 ============ -->
+  <section data-cat="life" id="sobok">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">🐕</div>
+      <h2>소복이 &amp; 대전 산책</h2>
+      <div class="meta">15.4kg 진도 믹스</div>
+    </div>
+
+    <div class="card">
+      <h3>오늘의 추천 · 월평공원 (갑천 우안 수변길)</h3>
+      <p class="small">집에서 차 약 30~35분(11~12km). 월요일 24시간 정상 개방이고 입장 무료예요.</p>
+      <div class="rows" style="margin-top:8px">
+        <div class="row"><div class="rl">산책길</div><div class="rr">갑천 우안 수변길 평지</div></div>
+        <div class="row"><div class="rl">주차</div><div class="rr">변동중로 노상주차장(무료)</div></div>
+        <div class="row"><div class="rl">화장실</div><div class="rr">내원사 옆 · 24시간</div></div>
+        <div class="row"><div class="rl">반려견</div><div class="rr">동반 가능 · 목줄</div></div>
+      </div>
+      <div class="callout warn" style="margin-top:11px">
+        <b>주의</b> 4km 코스에 도솔산 숲길 오르막이 섞여 있어요. 지금은 <strong>갑천 수변길 평지 구간만 왕복</strong>하는 게 좋고,
+        공원 안에 묘지가 있어 밤 산책은 피하는 편이 낫습니다. 공원 자체 목줄 규정 표기는 확인하지 못했어요.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>검증해 둔 다른 코스 <span class="badge b-mint">평지 위주</span></h3>
+      <div class="walks">
+        <div class="walk">
+          <div class="wn">갑천 전민동 좌안 둔치길 <span>도보 · 집 앞</span></div>
+          <div class="wt">평지 우레탄 보행로. 강 건너편은 2028년까지 공사라 건너지 않기.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">엑스포근린공원 <span>도보 6분 · 0.4km</span></div>
+          <div class="wt">짧게 돌기 좋은 평지 공원.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">동화울수변공원 <span>관평동 · 한 바퀴 838m</span></div>
+          <div class="wm">무료 주차 · 공중화장실</div>
+          <div class="wt">평지 한 바퀴. 짧고 편안한 코스.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">상옥체육공원 <span>차 7분 · 1.7km</span></div>
+          <div class="wm">07:00~22:00 · 무료 주차 81대</div>
+          <div class="wt">경사로 진입, 평지 둘레길과 평상 쉼터. 화장실 개방 여부는 미확인.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">유림공원 <span>봉명동 · 차 약 22분</span></div>
+          <div class="wm">24시간 · 무료 공영주차 · 화장실 상시</div>
+          <div class="wt">수변데크·잔디광장 평지, 2m 목줄이면 전 견종 동반 가능.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">유성온천문화공원 <span>차 21분 · 10.3km</span></div>
+          <div class="wm">24시간 · 공영주차 무료 · 화장실 상시</div>
+          <div class="wt">전 견종 목줄 동반, 족욕장 등 일부 시설만 제외.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">엑스포시민광장 <span>차 18분 · 6.8km</span></div>
+          <div class="wm">24시간 · 수목원 주차 3시간 무료</div>
+          <div class="wt">평지 포장·화장실 완비. 야외스케이트장 공사 구역은 미확인.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">반석천 수변산책로 <span>차 25분 · 12km</span></div>
+          <div class="wm">환승주차장 24시간(2시간 1,800원) · 화장실 상시</div>
+          <div class="wt">평지 포장길, 목줄 동반 가능.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">갑천생태호수공원 <span>차 33~36분</span></div>
+          <div class="wm">24시간 무료 · 북측 B 주차장 무료 · 화장실</div>
+          <div class="wt">평지 짧은 왕복. 펫쉼터는 화요일 미운영.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">방동저수지 윤슬거리 <span>차 27~28분</span></div>
+          <div class="wm">1.6km 평지 무장애 데크 · 11~3월 분수 미운영</div>
+          <div class="wt">주차장 3곳. 요금·화장실 상시 개방은 미확인.</div>
+        </div>
+        <div class="walk">
+          <div class="wn">유등천 버드내길 1코스 <span>차 7분 · 4.6km</span></div>
+          <div class="wt">경사 거의 없는 평지, 근처 수세식 화장실. 주차 요금·개방시간 표기는 미확인.</div>
+        </div>
+      </div>
+
+      <details>
+        <summary>피하는 곳</summary>
+        <div class="body">
+          <ul class="plain">
+            <li class="mute">현대프리미엄아울렛 대전점 — 개모차·켄넬 필수, 휴게실·화장실 동반 불가</li>
+            <li class="mute">울댕카페 — 12kg 이하만 입장 (소복이 15.4kg)</li>
+            <li class="mute">한밭수목원 — 반려견 출입 금지</li>
+            <li class="mute">대전반려동물공원 — 월요일 휴무 (실내 놀이터는 체고 40cm 이상 제한)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>소복이 메모</h3>
+      <ul class="plain">
+        <li>하루 2~3번 산책, 허리선이 보이는 이상적인 체형 유지 중.</li>
+        <li>주식은 홀그레인 치킨&amp;수퍼푸드 사료를 락토프리 우유에 말아서 — 하루 사료 1.75~2컵(약 200~230g) 권장.</li>
+        <li>눈꺼풀 아래 작은 혹은 오래됐고 크기 변화가 없어 지켜보는 중. 갑자기 커지거나 피가 나면 바로 병원.</li>
+        <li class="mute">11/24 몸통·눈밑 뾰루지로 조은동물병원(전민동, 도보 10분) 당일 진료 예약 — 방문·결과는 아직 확인 못 함.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="pill">기준 2026-11-30 (월) 14:23 · 자동 정리</div><br>
+    이 페이지는 매일의 일정·루틴 기록(블로그 포스팅 기록, 설문 응모 기록, 카드 이벤트 기록, 체험단 발표 일정, 임신·출산·소복이 노트)을
+    그대로 옮겨 만든 현황판이에요.<br>
+    개인정보 보호를 위해 주소는 <strong>대전 전민동</strong> 수준까지만 적었고, 연락처·생년월일·계정 정보는 넣지 않았습니다.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- D-day 계산 ---------- */
+  var TZ = 9 * 60 * 60 * 1000; // KST
+  function startOfDayKST(d) {
+    // KST 기준 자정의 UTC ms
+    var t = d.getTime() + TZ;
+    return Math.floor(t / 86400000) * 86400000 - TZ;
+  }
+  function daysUntil(isoDate) {
+    var target = new Date(isoDate + "T00:00:00+09:00");
+    var now = startOfDayKST(new Date());
+    return Math.round((target.getTime() - now) / 86400000);
+  }
+  function label(n) {
+    if (n === 0) return "D-DAY";
+    return n > 0 ? "D-" + n : "D+" + Math.abs(n);
+  }
+
+  var due = "2027-01-24";
+  var n = daysUntil(due);
+  var ddayEl = document.getElementById("dday");
+  var noteEl = document.getElementById("ddayNote");
+  if (ddayEl) ddayEl.textContent = label(n);
+  if (noteEl) {
+    var weeks = Math.floor(40 - n / 7);
+    if (weeks < 0) weeks = 0;
+    if (weeks > 40) weeks = 40;
+    noteEl.textContent = "2027-01-24 · 임신 약 " + weeks + "주";
+  }
+
+  /* ---------- 탭 필터 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-cat]"));
+
+  function apply(filter) {
+    sections.forEach(function (sec) {
+      var cats = (sec.getAttribute("data-cat") || "").split(/\s+/);
+      sec.hidden = filter !== "all" && cats.indexOf(filter) === -1;
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var filter = tab.getAttribute("data-filter");
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      apply(filter);
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", "#" + filter); } catch (e) { /* file:// 등에서 막혀도 무시 */ }
+      }
+      // 필터를 바꾸면 내용 첫 부분이 보이게
+      var y = document.querySelector(".hero").getBoundingClientRect().bottom + window.scrollY - 70;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" });
+    });
+  });
+
+  // 주소에 #today 등이 붙어 있으면 그 탭으로 시작
+  var initial = (location.hash || "").replace("#", "");
+  var matchTab = tabs.filter(function (t) { return t.getAttribute("data-filter") === initial; })[0];
+  if (matchTab && initial !== "all") {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === matchTab ? "true" : "false"); });
+    apply(initial);
+  }
+})();
+</script>
+</body>
+</html>
