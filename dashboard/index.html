@@ -279,11 +279,12 @@
       <div class="mark" aria-hidden="true">🐾</div>
       <div>
         <h1>생활 현황판</h1>
-        <p class="sub">2026-12-04 (금) 14:41 기준 · 진행 중인 일과 루틴</p>
+        <p class="sub">2026-12-04 (금) 16:15 기준 · 진행 중인 일과 루틴</p>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="현황 필터">
       <button class="tab" role="tab" id="tab-all" aria-selected="true" data-filter="all">전체</button>
+      <button class="tab" role="tab" id="tab-schedule" aria-selected="false" data-filter="schedule">📅 일정</button>
       <button class="tab" role="tab" id="tab-blog" aria-selected="false" data-filter="blog">✍️ 블로그</button>
       <button class="tab" role="tab" id="tab-today" aria-selected="false" data-filter="today">오늘 할 일·대기</button>
       <button class="tab" role="tab" id="tab-routine" aria-selected="false" data-filter="routine">루틴별 현황</button>
@@ -310,10 +311,59 @@
     </div>
     <div class="stat mint">
       <div class="k">🔁 돌아가는 루틴</div>
-      <div class="v">1<small>개</small></div>
-      <div class="n">블로그 매일 09:30 · 멈춘 루틴 3</div>
+      <div class="v">3<small>개</small></div>
+      <div class="n">아침 06:03 · 블로그 09:30 · 현황판 14:30</div>
     </div>
   </div>
+
+  <!-- ============ 📅 일정 ============ -->
+  <section data-cat="schedule" id="schedule">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">📅</div>
+      <h2>다가오는 일정 · 최근 정리</h2>
+      <div class="meta">예정 3건</div>
+    </div>
+
+    <div class="card">
+      <h3>다가오는 일정 <span class="badge b-brand">12/04 정리</span></h3>
+      <div class="tlist">
+        <div class="item hot">
+          <div class="t">12/10 (목) 10:20 · 자동차 종합검사 <span class="badge b-brand" data-dday="2026-12-10">D-6</span></div>
+          <div class="d">신탄진자동차검사소 예약 접수 완료(12/04 오전). 검사비 <strong>54,000원 선결제</strong> — 문자로 받은 결제 링크로 결제했어요.
+            <span class="m">당일은 예약 번호 확인하고 10:20 전에 도착하면 됩니다</span></div>
+        </div>
+        <div class="item wait">
+          <div class="t">12/15 (화) 09:30 · 산후도우미 정부 바우처 신청 시작 <span class="badge b-amber" data-dday="2026-12-15">D-11</span></div>
+          <div class="d">산모·신생아 건강관리 바우처 신청 첫날 — 복지로 PC 웹에서 신청해요.
+            <span class="m">가족관계증명서 · 임신확인서(산모수첩) 준비 · 출산예정일 D-40</span></div>
+        </div>
+        <div class="item">
+          <div class="t">2027-01-24 (일) · 출산예정일 <span class="badge b-pink" data-dday="2027-01-24">D-51</span></div>
+          <div class="d">제왕절개 날짜는 12/02 외래 진료에서 정하는 시기 — 다음 진료에서 확정되면 여기에 반영할게요.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>최근 처리 완료 <span class="badge b-grey">12/04</span></h3>
+      <div class="rows">
+        <div class="row">
+          <div>
+            <div class="rl">경복궁 대전점 12/19(토) 11:30 · 8명 예약 취소</div>
+            <div class="rs">예약금·취소 수수료 없음 확인 · 12/04 오전 전화로 처리</div>
+          </div>
+          <div class="rr"><span class="badge b-mint">완료</span></div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="rl">공공기관 설문 · 카드사 무TM · 화장품 샘플·체험단 루틴 중단</div>
+            <div class="rs">12/04부터 3건 모두 정지 · 누적 기록은 그대로 보관</div>
+          </div>
+          <div class="rr"><span class="badge b-mint">완료</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ 오늘 할 일·대기 ============ -->
   <section data-cat="today" id="today">
@@ -332,10 +382,10 @@
       </div>
 
       <div class="item wait">
-        <div class="t">오늘부터 대행 루틴을 멈췄어요 <span class="badge b-amber">12/04 정지</span></div>
-        <div class="d">공공기관 기프티콘 설문(11:30)·카드사 은행 이벤트(14:00)·무료체험단 발표 확인을 <strong>오늘부터 돌리지 않아요</strong>.
-          블로그 원고 루틴만 계속 돌아갑니다.
-          <span class="m">다시 시작할 시점과 범위(설문만·카드만 등)를 정해 주시면 그때부터 재개할게요 — 누적 기록(설문 76건)은 그대로 남아 있어요</span></div>
+        <div class="t">오늘부터 대행 루틴 3건을 멈췄어요 <span class="badge b-amber">12/04 정지</span></div>
+        <div class="d">공공기관 기프티콘 설문(11:30)·카드사 은행 이벤트(14:00)·화장품 샘플·무료체험단 발표 확인을 <strong>오늘부터 돌리지 않아요</strong>.
+          아침 브리프(06:03)·블로그 원고(09:30)·현황판 업데이트(14:30)는 그대로 돌아갑니다.
+          <span class="m">누적 기록(설문 76건 · 카드 15회차)은 ‘루틴별 현황’에 그대로 남아 있어요</span></div>
       </div>
 
       <div class="item wait">
@@ -540,6 +590,52 @@
 
   </section>
 
+  <!-- ============ 루틴 현황 ============ -->
+  <section data-cat="routine" id="routines">
+    <div class="shead">
+      <div class="ico" aria-hidden="true">🔁</div>
+      <h2>매일 루틴 현황</h2>
+      <div class="meta">운영 3 · 중단 3</div>
+    </div>
+
+    <div class="card">
+      <h3>운영 중 <span class="badge b-mint">3건</span></h3>
+      <div class="rows">
+        <div class="row">
+          <div><div class="rl">아침 브리프</div><div class="rs">날씨·미세먼지·오늘 산책지 한 번에</div></div>
+          <div class="rr">매일 06:03</div>
+        </div>
+        <div class="row">
+          <div><div class="rl">블로그 원고·이미지</div><div class="rs">구글 드라이브 ‘블로그 원고/날짜’ 폴더에 저장 (발행은 직접)</div></div>
+          <div class="rr">매일 09:30</div>
+        </div>
+        <div class="row">
+          <div><div class="rl">현황판 자동 업데이트</div><div class="rs">이 페이지를 최신 기록으로 다시 만들어 배포</div></div>
+          <div class="rr">매일 14:30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>중단됨 <span class="badge b-grey">3건 · 12/04 정지</span></h3>
+      <div class="rows">
+        <div class="row">
+          <div><div class="rl">공공기관 기프티콘 설문</div><div class="rs">11/19~12/03 누적 76건 · 15일 연속</div></div>
+          <div class="rr"><span class="badge b-grey">중단</span></div>
+        </div>
+        <div class="row">
+          <div><div class="rl">카드사·은행 무TM 이벤트</div><div class="rs">11/19~12/03 15회차 확인 · 응모 0건</div></div>
+          <div class="rr"><span class="badge b-grey">중단</span></div>
+        </div>
+        <div class="row">
+          <div><div class="rl">화장품 샘플·네이버 체험단</div><div class="rs">응모 11건 모두 미당첨으로 종료</div></div>
+          <div class="rr"><span class="badge b-grey">중단</span></div>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:10px">멈춘 루틴의 응모 기록과 기준은 아래에 그대로 남겨 뒀어요.</p>
+    </div>
+  </section>
+
   <!-- ============ ② 공공기관 설문 ============ -->
   <section data-cat="routine" id="survey">
     <div class="shead">
@@ -613,12 +709,12 @@
     </div>
 
     <div class="card">
-      <h3>다시 시작하면 이 기준으로 <span class="badge b-brand">대기</span></h3>
+      <h3>응모 기준 메모 <span class="badge b-grey">기록</span></h3>
       <ul class="plain">
         <li><strong>moaform 폼은 열지 않아요</strong> — 시작 화면에 “AI가 대신 답변하는 것은 보안 정책 위반”이 붙어 있습니다.</li>
         <li><strong>네이버 로그인이 필요한 폼</strong>은 원격 브라우저에서 캡차로 막혀 제외합니다.</li>
-        <li>공지 포스터의 QR을 읽어 설문 주소를 찾는 방법, 새 수집원 moadeuk.com을 계속 씁니다.</li>
-        <li class="mute">미정: 퀴즈형 · SNS 팔로우 조건 · 지역 한정 · 구글 로그인 폼. 재개 시점은 지우 님이 정해 주시면 됩니다.</li>
+        <li>공지 포스터의 QR을 읽어 설문 주소를 찾는 방법, 새 수집원 moadeuk.com을 썼습니다.</li>
+        <li class="mute">제외해 둔 기준: 퀴즈형 · SNS 팔로우 조건 · 지역 한정 · 구글 로그인 폼.</li>
       </ul>
     </div>
   </section>
@@ -726,7 +822,7 @@
     <div class="shead">
       <div class="ico" aria-hidden="true">👶</div>
       <h2>임신 · 출산 준비</h2>
-      <div class="meta">D-51</div>
+      <div class="meta" data-dday="2027-01-24">D-51</div>
     </div>
 
     <div class="card">
@@ -923,7 +1019,7 @@
   </section>
 
   <footer>
-    <div class="pill">기준 2026-12-04 (금) 14:41 · 자동 정리</div><br>
+    <div class="pill">기준 2026-12-04 (금) 16:15 · 자동 정리</div><br>
     이 페이지는 매일의 일정·루틴 기록(블로그 포스팅 기록, 설문 응모 기록, 카드 이벤트 기록, 체험단 발표 일정, 임신·출산·소복이 노트)을
     그대로 옮겨 만든 현황판이에요.<br>
     12/02은 메일, 12/03·12/04는 구글 드라이브로 원고를 받는 방식이라, 발행 전 글은 ‘원고’로 표시합니다.<br>
@@ -963,6 +1059,11 @@
     if (weeks > 40) weeks = 40;
     noteEl.textContent = "2027-01-24 · 임신 약 " + weeks + "주";
   }
+
+  /* ---------- 일정 D-day 배지 ---------- */
+  Array.prototype.slice.call(document.querySelectorAll("[data-dday]")).forEach(function (el) {
+    el.textContent = label(daysUntil(el.getAttribute("data-dday")));
+  });
 
   /* ---------- 탭 필터 ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
