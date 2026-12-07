@@ -1322,7 +1322,7 @@
       })
     };
     var json = JSON.stringify(compact);
-    var base = location.origin + location.pathname;
+    var base = location.origin + location.pathname + location.search;
     return deflateText(json).then(function(z){
       if (z) return base + '#z=' + z;
       return base + '#s=' + b64urlEncode(json);
