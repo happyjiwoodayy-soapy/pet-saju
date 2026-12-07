@@ -678,15 +678,6 @@
     }catch(e){ loaded = null; }
     state = loaded || defaultState();
 
-    // 공유 링크로 들어온 경우: 링크 상태가 우선
-    var fromHash = readHash();
-    if (fromHash){
-      state = fromHash;
-      saveLocal();
-      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
-      setTimeout(function(){ toast('🔗 링크로 받은 목록을 불러왔어요'); }, 400);
-    }
-
     try{
       var f = localStorage.getItem(FB_KEY);
       if (f) fbUrl = normalizeFb(f);
@@ -695,39 +686,73 @@
     if (state.updatedAt) lastSyncAt = new Date(state.updatedAt);
   }
 
-  function readHash(){
+  // 공유 링크로 들어온 경우: 링크 상태가 우선
+  function applyHash(){
     var h = location.hash || '';
-    if (h.indexOf('#s=') !== 0) return null;
-    try{
-      var json = b64urlDecode(h.slice(3));
+    var job;
+    if (h.indexOf('#s=') === 0){
+      job = Promise.resolve().then(function(){ return b64urlDecode(h.slice(3)); });
+    } else if (h.indexOf('#z=') === 0){
+      job = inflateText(h.slice(3));
+    } else {
+      return Promise.resolve(false);
+    }
+    return job.then(function(json){
       var c = JSON.parse(json);
-      if (!c || !Array.isArray(c.i)) return null;
+      if (!c || !Array.isArray(c.i)) return false;
       var items = c.i.map(function(a){
         return {
           id: uid(), cat: a[0], group: a[1] || '',
           name: String(a[2] || ''), note: String(a[3] || ''), done: !!a[4]
         };
       });
-      return normalize({ updatedAt: Number(c.t) || 0, items: items });
-    }catch(e){ return null; }
+      var st = normalize({ updatedAt: Number(c.t) || 0, items: items });
+      if (!st) return false;
+      state = st;
+      saveLocal();
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+      setTimeout(function(){ toast('🔗 링크로 받은 목록을 불러왔어요'); }, 400);
+      return true;
+    }).catch(function(){ return false; });
   }
 
-  /* ======================= base64url ======================= */
-  function b64urlEncode(str){
-    var bytes = new TextEncoder().encode(str);
+  /* ======================= base64url / 압축 ======================= */
+  function bytesToB64url(bytes){
     var bin = '', CH = 0x8000;
     for (var i = 0; i < bytes.length; i += CH){
       bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
     }
     return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
-  function b64urlDecode(s){
+  function b64urlToBytes(s){
     s = s.replace(/-/g,'+').replace(/_/g,'/');
     while (s.length % 4) s += '=';
     var bin = atob(s);
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
+    return bytes;
+  }
+  function b64urlEncode(str){
+    return bytesToB64url(new TextEncoder().encode(str));
+  }
+  function b64urlDecode(s){
+    return new TextDecoder().decode(b64urlToBytes(s));
+  }
+  function deflateText(str){
+    if (typeof CompressionStream === 'undefined') return Promise.resolve(null);
+    try{
+      var cs = new CompressionStream('deflate-raw');
+      var stream = new Blob([new TextEncoder().encode(str)]).stream().pipeThrough(cs);
+      return new Response(stream).arrayBuffer().then(function(buf){
+        return bytesToB64url(new Uint8Array(buf));
+      });
+    }catch(e){ return Promise.resolve(null); }
+  }
+  function inflateText(b64){
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('no inflate'));
+    var ds = new DecompressionStream('deflate-raw');
+    var stream = new Blob([b64urlToBytes(b64)]).stream().pipeThrough(ds);
+    return new Response(stream).text();
   }
 
   /* ======================= 렌더 ======================= */
@@ -1296,7 +1321,14 @@
         return [it.cat, it.group || '', it.name, it.note || '', it.done ? 1 : 0];
       })
     };
-    return location.origin + location.pathname + '#s=' + b64urlEncode(JSON.stringify(compact));
+    var json = JSON.stringify(compact);
+    var base = location.origin + location.pathname;
+    return deflateText(json).then(function(z){
+      if (z) return base + '#z=' + z;
+      return base + '#s=' + b64urlEncode(json);
+    }).catch(function(){
+      return base + '#s=' + b64urlEncode(json);
+    });
   }
 
   function copyText(text){
@@ -1340,31 +1372,40 @@
     document.querySelectorAll('.modal').forEach(function(m){ if (!m.hidden) closeModal(m); });
   });
 
+  function currentLink(){
+    if (shareText.value) return Promise.resolve(shareText.value);
+    return makeLink().then(function(l){ shareText.value = l; return l; });
+  }
+
   document.getElementById('btnShare').addEventListener('click', function(){
-    var link = makeLink();
-    shareText.value = link;
+    shareText.value = '';
     openModal(mShare);
-    setTimeout(function(){ try{ shareText.focus(); shareText.setSelectionRange(0, link.length); }catch(e){} }, 120);
+    makeLink().then(function(link){
+      shareText.value = link;
+      try{ shareText.focus(); shareText.setSelectionRange(0, link.length); }catch(e){}
+    });
   });
 
   document.getElementById('btnCopy').addEventListener('click', function(){
-    if (!shareText.value) shareText.value = makeLink();
-    copyText(shareText.value).then(function(ok){
-      toast(ok ? '🔗 링크를 복사했어요' : '길게 눌러 복사해 주세요');
+    currentLink().then(function(link){
+      return copyText(link).then(function(ok){
+        toast(ok ? '🔗 링크를 복사했어요' : '길게 눌러 복사해 주세요');
+      });
     });
   });
 
   document.getElementById('btnSend').addEventListener('click', function(){
-    var link = shareText.value || makeLink();
-    if (navigator.share){
-      navigator.share({
-        title:'출산가방 체크리스트',
-        text:'출산가방 체크리스트 같이 싸자 🧳',
-        url:link
-      }).catch(function(){});
-    } else {
-      copyText(link).then(function(ok){ toast(ok ? '🔗 링크를 복사했어요 · 카톡에 붙여넣기' : '길게 눌러 복사해 주세요'); });
-    }
+    currentLink().then(function(link){
+      if (navigator.share){
+        navigator.share({
+          title:'출산가방 체크리스트',
+          text:'출산가방 체크리스트 같이 싸자 🧳',
+          url:link
+        }).catch(function(){});
+      } else {
+        copyText(link).then(function(ok){ toast(ok ? '🔗 링크를 복사했어요 · 카톡에 붙여넣기' : '길게 눌러 복사해 주세요'); });
+      }
+    });
   });
 
   /* ======================= 설정 ======================= */
@@ -1449,9 +1490,15 @@
 
   /* ======================= 시작 ======================= */
   load();
-  renderAll();
-  renderSync();
-  tick();
+  applyHash().then(function(){
+    renderAll();
+    renderSync();
+    tick();
+  }, function(){
+    renderAll();
+    renderSync();
+    tick();
+  });
   setInterval(tick, 1000);
 
   // 앱을 다시 열었을 때 (탭 복귀) 한 번 맞춰 줌
