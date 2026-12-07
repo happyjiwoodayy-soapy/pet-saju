@@ -56,6 +56,9 @@
   html{-webkit-text-size-adjust:100%}
   body{
     background:var(--bg);
+    background-image:radial-gradient(120% 46% at 50% -8%, rgba(214,164,152,.16), transparent 62%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
     color:var(--ink);
     font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     font-size:15.5px;
@@ -204,8 +207,14 @@
     flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--tone);
     font-variant-numeric:tabular-nums;background:var(--card);
     border:1px solid var(--line);border-radius:999px;padding:4px 9px;
-    white-space:nowrap;
+    white-space:nowrap;transition:background .2s,color .2s,border-color .2s;
   }
+  .cat.complete .cat-num{background:#E9F2EC;color:#4F7D61;border-color:#D3E4D8}
+  @media (prefers-color-scheme: dark){
+    .cat.complete .cat-num{background:#1F2B23;color:#9CC2A8;border-color:#2C3B31}
+  }
+  .cat-prog{height:2px;background:var(--line);position:relative;overflow:hidden}
+  .cat-prog i{position:absolute;inset:0 100% 0 0;background:var(--tone);opacity:.75;transition:right .4s cubic-bezier(.2,.7,.2,1)}
 
   .group-title{
     display:flex;align-items:center;gap:8px;
@@ -471,7 +480,7 @@
       <button class="btn btn-primary" type="button" id="btnFbSave">저장</button>
     </div>
     <p class="status" id="fbStatus">연결 안 됨 · 이 기기에만 저장 중</p>
-    <p class="note-small">Firebase 콘솔 → Realtime Database 만들기 → 프로젝트 설정에 나오는 주소를 붙여 넣으면 돼요. 규칙은 <code>.read/.write: true</code>(테스트 모드)로 두면 되고, 주소를 아는 사람은 누구나 목록을 볼 수 있으니 이름·연락처 같은 개인정보는 넣지 마세요.</p>
+    <p class="note-small">Firebase 콘솔 → Realtime Database 만들기 → 프로젝트 설정에 나오는 주소를 붙여 넣으면 돼요. 규칙은 <code>.read/.write: true</code>(테스트 모드)로 두면 되고, 주소를 아는 사람은 누구나 목록을 볼 수 있으니 이름·연락처 같은 개인정보는 넣지 마세요. 두 사람이 같은 순간에 고치면 나중에 저장된 쪽이 남아요.</p>
     <div class="divider"></div>
     <div class="rowbtns">
       <button class="btn ghost" type="button" id="btnFbClear">연결 해제</button>
@@ -812,6 +821,12 @@
     head.appendChild(titles);
     head.appendChild(num);
 
+    var prog = document.createElement('div');
+    prog.className = 'cat-prog';
+    var progBar = document.createElement('i');
+    progBar.dataset.progFor = cat.id;
+    prog.appendChild(progBar);
+
     var body = document.createElement('div');
     body.className = 'cat-body';
 
@@ -862,6 +877,7 @@
     addRow.appendChild(addBtn);
 
     sec.appendChild(head);
+    sec.appendChild(prog);
     sec.appendChild(body);
     sec.appendChild(addRow);
     return sec;
@@ -900,8 +916,13 @@
     CATS.forEach(function(cat){
       var list = rowsFor(cat.id);
       var d = list.filter(function(i){ return i.done; }).length;
+      var p = list.length ? Math.round(d / list.length * 100) : 0;
       var el = document.querySelector('[data-num-for="' + cat.id + '"]');
       if (el) el.textContent = d + '/' + list.length;
+      var bar = document.querySelector('[data-prog-for="' + cat.id + '"]');
+      if (bar) bar.style.right = (100 - p) + '%';
+      var sec = catsEl.querySelector('.cat[data-cat="' + cat.id + '"]');
+      if (sec) sec.classList.toggle('complete', list.length > 0 && d === list.length);
     });
   }
 
@@ -1046,6 +1067,15 @@
     queueSave();
   }
 
+  function disarmDeletes(){
+    var armed = document.querySelectorAll('.del.armed');
+    for (var i = 0; i < armed.length; i++){
+      armed[i].classList.remove('armed');
+      armed[i].dataset.armed = '';
+      armed[i].innerHTML = '&times;';
+    }
+  }
+
   function handleDelete(btn){
     var row = btn.closest('.row');
     if (!row) return;
@@ -1053,18 +1083,18 @@
       removeRow(row);
       return;
     }
+    disarmDeletes();
     btn.dataset.armed = '1';
     btn.classList.add('armed');
     btn.textContent = '삭제';
-    setTimeout(function(){
-      if (!btn.isConnected) return;
-      btn.dataset.armed = '';
-      btn.classList.remove('armed');
-      btn.innerHTML = '&times;';
-    }, 2600);
   }
 
   /* ======================= 이벤트 ======================= */
+  // 삭제 확인 대기 상태는 다른 곳을 누르면 풀림
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || !e.target.closest('.del')) disarmDeletes();
+  }, true);
+
   catsEl.addEventListener('click', function(e){
     var nameBtn = e.target.closest('.name');
     if (nameBtn){
